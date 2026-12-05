@@ -6,7 +6,7 @@ export type GetFontIdCallback = () => string;
 import 'blob.js';
 import * as utils from '../utils';
 import MenuWindow from './MenuWindow';
-import { track } from '../analytics';
+import { track, describeText } from '../analytics';
 // import FileSaver from 'file-saver';
 
 export default class DownloadWindow extends MenuWindow {
@@ -77,14 +77,14 @@ export default class DownloadWindow extends MenuWindow {
     this._anchorElement.href = dataUrl;
     this._anchorElement.setAttribute('download', fileName);
 
-    // Track wallpaper generation
+    // Track wallpaper generation. Never send the text itself: people type phone
+    // numbers, emails and passwords. describeText gives length, lines and script.
     const textElement = utils.getElement('wallpaper-text-input');
     const text = textElement.innerText || '';
     track('generate_wallpaper', {
       width: canvas.width,
       height: canvas.height,
-      text: text,
-      textLength: text.length,
+      ...describeText(text),
       font: this._getFontId(),
     });
   }
