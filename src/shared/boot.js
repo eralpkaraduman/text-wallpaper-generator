@@ -13,10 +13,10 @@
 
   // Umami Analytics
   var umami = document.createElement('script');
-  // Served from our own domain. Traefik on the Umami host forwards only
-  // /_u/script.js and /_u/api/send, so the data-host-url prefix is required.
+  // Umami's normal tag, served from our own domain. Traefik on the Umami host
+  // forwards only /_u/script.js and /_u/api/send. The tracker sends events to
+  // the folder its script came from, so no data-host-url is needed.
   umami.src = 'https://textwallpaper.com/_u/script.js';
-  umami.setAttribute('data-host-url', 'https://textwallpaper.com/_u');
   umami.setAttribute('data-domains', 'textwallpaper.com');
   umami.setAttribute('data-website-id', '044c6b09-defd-4ca9-bf7b-4037f89a1cda');
   umami.defer = true;
