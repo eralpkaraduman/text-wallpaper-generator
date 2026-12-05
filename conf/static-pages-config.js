@@ -18,7 +18,7 @@ const SRC_DIR = path.join(__dirname, '..', 'src');
 /**
  * Cache-busting for the two unversioned shared static assets.
  *
- * /shared/static-pages.css and /shared/analytics.js are copied verbatim by
+ * /shared/static-pages.css and /shared/boot.js are copied verbatim by
  * CopyWebpackPlugin (no content hash in the filename) and Cloudflare caches
  * them for 24h, so restyles could lag a day behind a deploy. We compute a
  * short content hash of each file at config-load (= build) time and expose
@@ -35,7 +35,7 @@ function shortContentHash(relativeSrcPath) {
 }
 
 const STATIC_CSS_HREF = `/shared/static-pages.css?v=${shortContentHash('shared/static-pages.css')}`;
-const ANALYTICS_SRC = `/shared/analytics.js?v=${shortContentHash('shared/analytics.js')}`;
+const ANALYTICS_SRC = `/shared/boot.js?v=${shortContentHash('shared/boot.js')}`;
 
 // Single source of truth for the Stripe payment link used by all support pages
 // (referenced in templates as p.stripeDonateUrl).

@@ -49,7 +49,7 @@ function updateHtmlFile(filePath) {
   let content = fs.readFileSync(filePath, 'utf8');
 
   // Check if already updated
-  if (content.includes('/shared/analytics.js')) {
+  if (content.includes('/shared/boot.js')) {
     console.log(`  SKIP: ${path.relative(SRC_DIR, filePath)} (already updated)`);
     return false;
   }
@@ -72,7 +72,7 @@ function updateHtmlFile(filePath) {
   // Replace with single script reference
   content = content.replace(
     analyticsPattern,
-    '\n\n    <!-- Analytics -->\n    <script src="/shared/analytics.js"></script>'
+    '\n\n    <!-- Analytics -->\n    <script src="/shared/boot.js"></script>'
   );
 
   fs.writeFileSync(filePath, content, 'utf8');
